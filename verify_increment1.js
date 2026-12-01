@@ -7,7 +7,7 @@
  *
  * Checks:
  *   1. PDF technical sheet path casing (fichas-tecnicas/galyon_insecta_metarhizium_anisopliae.pdf)
- *   2. Combo Mango WebP asset existence, dimensions (1672x941), size (< 350 KB), and HTML reference
+ *   2. Retirement of expired offers, saved-cart migration and solid-substrate ordering
  *   3. SEO tags in <head> (Open Graph and Twitter Card)
  *   4. script.js interactions: .brand logo click handler & gallery controls (.tricho-gallery-prev, .tricho-gallery-next, data-slide)
  */
@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
+const vm = require('vm');
 
 // Base directory (can be passed via argv or defaults to project root __dirname)
 const ROOT_DIR = process.argv[2] ? path.resolve(process.argv[2]) : __dirname;
@@ -39,30 +40,6 @@ function test(description, fn) {
     failedCount++;
     failures.push({ description, error: err.message });
   }
-}
-
-// Helper: read WebP dimensions from binary buffer (RIFF VP8 / VP8L / VP8X)
-function getWebPDimensions(buf) {
-  if (buf.length < 30) throw new Error('Buffer too small for WebP');
-  if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') {
-    throw new Error('Invalid WebP header (missing RIFF/WEBP signature)');
-  }
-  const type = buf.toString('ascii', 12, 16);
-  if (type === 'VP8 ') {
-    const width = buf.readUInt16LE(26) & 0x3fff;
-    const height = buf.readUInt16LE(28) & 0x3fff;
-    return { width, height, type: 'VP8 (lossy)' };
-  } else if (type === 'VP8L') {
-    const b0 = buf[21], b1 = buf[22], b2 = buf[23], b3 = buf[24];
-    const width = 1 + (((b1 & 0x3f) << 8) | b0);
-    const height = 1 + ((((b3 & 0x0f) << 10) | (b2 << 2) | ((b1 & 0xc0) >> 6)));
-    return { width, height, type: 'VP8L (lossless)' };
-  } else if (type === 'VP8X') {
-    const width = 1 + buf.readUIntLE(24, 3);
-    const height = 1 + buf.readUIntLE(27, 3);
-    return { width, height, type: 'VP8X (extended)' };
-  }
-  throw new Error(`Unsupported VP8 chunk type: ${type}`);
 }
 
 // Read index.html and script.js
@@ -99,46 +76,64 @@ test('index.html does NOT contain uppercase GALYON_INSECTA path', () => {
 });
 
 // ---------------------------------------------------------
-// SUITE 2: PERF-001 — Combo Mango WebP Asset
+// SUITE 2: Retired offers and saved-cart migration
 // ---------------------------------------------------------
-console.log('\n--- 2. Combo Mango WebP Asset & Optimization (PERF-001) ---');
+console.log('\n--- 2. Promociones finalizadas y carrito ---');
 
-let comboMangoSrc = null;
+function cartScenario(savedCart) {
+  const values = new Map([['galyon_cart_v20', JSON.stringify(savedCart)]]);
+  const sandbox = vm.createContext({
+    localStorage: {getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value)},
+    document: {getElementById: id => id === 'ship-city' ? {value: 'Quito'} : null}
+  });
+  const boundary = scriptJs.indexOf('function updateCheckout(');
+  assert.ok(boundary > 0, 'Could not locate checkout initialization boundary');
+  vm.runInContext(scriptJs.slice(0, boundary), sandbox);
+  return {read: expression => vm.runInContext(expression, sandbox), values};
+}
 
-test('index.html combo mango card references a WebP image in src attribute', () => {
-  // Find combo-card 02 · MANGO
-  const mangoCardMatch = indexHtml.match(/02\s*·\s*MANGO[\s\S]*?<\/article>/i);
-  assert.ok(mangoCardMatch, 'Could not locate Mango combo card in index.html');
-  const cardHtml = mangoCardMatch[0];
-  const srcMatch = cardHtml.match(/<img[^>]+src=["']([^"']+\.webp)["']/i);
-  assert.ok(srcMatch, `Mango combo card does not reference a .webp image in src. Found card: ${cardHtml.slice(0, 300)}`);
-  comboMangoSrc = srcMatch[1];
+test('A saved cart discards expired combos while preserving individual products', () => {
+  const scenario = cartScenario({'combo-cacao': 1, 'combo-mango': 2, 'tricho-trichoderma': 2, 'bact-subtilis': 2});
+  const current = JSON.parse(scenario.read('JSON.stringify(cart)'));
+  assert.deepStrictEqual(current, {'tricho-trichoderma': 2, 'bact-subtilis': 2});
+  assert.deepStrictEqual(JSON.parse(scenario.values.get('galyon_cart_v20')), current);
 });
 
-test('Referenced Combo Mango WebP file exists in assets/', () => {
-  assert.ok(comboMangoSrc, 'No WebP file was detected from index.html check');
-  const assetPath = path.join(ROOT_DIR, comboMangoSrc);
-  assert.ok(fs.existsSync(assetPath), `WebP asset file does not exist at ${assetPath}`);
+test('Four individual liters cost $80 and do not retain the expired $70 bundle price', () => {
+  const scenario = cartScenario({'tricho-trichoderma': 2, 'bact-subtilis': 2});
+  assert.strictEqual(scenario.read('subtotal()'), 80);
+  assert.strictEqual(scenario.read('total()'), 80);
+  assert.strictEqual(scenario.read("PRODUCTS['tricho-trichoderma-galon'].unit"), 60);
 });
 
-test('WebP asset dimensions are exactly 1672x941 px', () => {
-  assert.ok(comboMangoSrc, 'Skipped because comboMangoSrc not resolved');
-  const assetPath = path.join(ROOT_DIR, comboMangoSrc);
-  const buf = fs.readFileSync(assetPath);
-  const dims = getWebPDimensions(buf);
-  assert.strictEqual(dims.width, 1672, `Width is ${dims.width}, expected 1672`);
-  assert.strictEqual(dims.height, 941, `Height is ${dims.height}, expected 941`);
+test('An old promotional-only cart becomes empty and does not promise free shipping', () => {
+  const scenario = cartScenario({'combo-cacao': 1, 'combo-banano': 1});
+  assert.strictEqual(scenario.read('count()'), 0);
+  assert.strictEqual(scenario.read('shippingShort()'), 'Por confirmar');
+  assert.doesNotMatch(scenario.read('shippingCategory()'), /gratis/i);
 });
 
-test('WebP asset file size is under 350 KB (< 358,400 bytes)', () => {
-  assert.ok(comboMangoSrc, 'Skipped because comboMangoSrc not resolved');
-  const assetPath = path.join(ROOT_DIR, comboMangoSrc);
-  const stat = fs.statSync(assetPath);
-  const maxBytes = 350 * 1024;
-  assert.ok(
-    stat.size < maxBytes,
-    `File size is ${(stat.size / 1024).toFixed(1)} KB (${stat.size} bytes), which exceeds 350 KB threshold`
-  );
+test('WhatsApp checkout lists current products and delivery to be confirmed', () => {
+  const scenario = cartScenario({'combo-cana': 1, 'bact-subtilis': 1});
+  const message = scenario.read('checkoutText()');
+  assert.match(message, /Bacillus subtilis/);
+  assert.match(message, /Subtotal de productos: \$20/);
+  assert.match(message, /Costo de envío por confirmar según destino/);
+  assert.match(message, /Ciudad o cantón: Quito/);
+  assert.doesNotMatch(message, /combo|gratis|\$70/i);
+});
+
+test('The page contains no retired combo purchases, sale prices or free-shipping offers', () => {
+  assert.doesNotMatch(indexHtml, /id=["']combos["']|data-combo|envío gratis|<del>/i);
+  assert.doesNotMatch(scriptJs, /combo-cacao|combo-mango|combo-cana|combo-banano/);
+});
+
+test('TRICHO in solid substrate is the last section before the footer', () => {
+  const main = indexHtml.split('</main>')[0];
+  const sections = [...main.matchAll(/<section\b[^>]*>/g)];
+  assert.ok(sections.length > 0);
+  assert.match(sections.at(-1)[0], /rice-product-section/);
+  assert.strictEqual((indexHtml.match(/id="tricho-sustrato"/g) || []).length, 1);
 });
 
 // ---------------------------------------------------------

@@ -8,10 +8,6 @@ const PRODUCTS = {
   'insecta-bt': {name:'GALYON INSECTA · Bacillus thuringiensis', line:'insecta', image:'assets/refresh/bt-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
   'insecta-beauveria': {name:'GALYON INSECTA · Beauveria bassiana', line:'insecta', image:'assets/refresh/beauveria-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
   'insecta-metarhizium': {name:'GALYON INSECTA · Metarhizium anisopliae', line:'insecta', image:'assets/refresh/metarhizium-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'combo-cacao': {name:'GALYON CACAO TITÁN · 2 L TRICHO + 2 L BACT', line:'combo', image:'assets/linea-tricho.jpg', unit:70, unitLabel:'combo', sizeLabel:'4 litros'},
-  'combo-mango': {name:'GALYON MANGO FURIOSO · 2 L BACT + 2 L INSECTA', line:'combo', image:'assets/linea-bact.jpg', unit:70, unitLabel:'combo', sizeLabel:'4 litros'},
-  'combo-cana': {name:'GALYON CAÑA BRAVA · 2 L BACT + 2 L INSECTA', line:'combo', image:'assets/linea-insecta.jpg', unit:70, unitLabel:'combo', sizeLabel:'4 litros'},
-  'combo-banano': {name:'GALYON VERDE BESTIA · 2 L TRICHO + 2 L BACT', line:'combo', image:'assets/linea-tricho.jpg', unit:70, unitLabel:'combo', sizeLabel:'4 litros'}
 };
 const $ = id => document.getElementById(id);
 let cart = {};
@@ -22,25 +18,15 @@ try {
     if(Number.isInteger(n) && n>0 && n<=50) cart[sku]=n;
   }
 } catch(e) {}
+// Persist only current products so saved carts cannot retain expired offers.
+save();
 function save(){try{localStorage.setItem('galyon_cart_v20', JSON.stringify(cart));}catch(e){}}
 function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
 function subtotal(){return Object.entries(cart).reduce((sum,[sku,qty])=>sum+(PRODUCTS[sku]?.unit || 0)*qty,0)}
 function total(){return subtotal()}
 function money(n){return '$'+n.toFixed(2).replace('.00','')}
-function shippingCategory(){
- const skus=Object.keys(cart).filter(sku=>PRODUCTS[sku] && cart[sku]>0);
- const combos=skus.some(sku=>sku.startsWith('combo-'));
- const singles=skus.some(sku=>!sku.startsWith('combo-'));
- if(combos && !singles) return 'Envío gratis en combos GALYON (Ecuador)';
- if(combos && singles) return 'Envío gratis en combos; otros productos: costo por confirmar';
- return 'Costo de envío por confirmar según destino';
-}
-function shippingShort(){
- const status=shippingCategory();
- if(status.startsWith('Envío gratis en combos GALYON'))return 'GRATIS';
- if(status.startsWith('Envío gratis en combos;'))return 'Gratis en combos';
- return 'Por confirmar';
-}
+function shippingCategory(){return 'Costo de envío por confirmar según destino'}
+function shippingShort(){return 'Por confirmar'}
 function toast(message){const el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2700)}
 function city(){return $('ship-city')?.value.trim()||''}
 function checkoutText(){
@@ -54,7 +40,7 @@ Subtotal de productos: ${money(subtotal())}
 Envío: ${shippingCategory()}
 Total estimado de productos: ${money(total())}${city()?'\nCiudad o cantón: '+city():''}
 
-¿Me confirman disponibilidad, métodos de pago y, si hay productos individuales, su costo de envío?`;
+¿Me confirman disponibilidad, métodos de pago y costo de envío?`;
 }
 
 function updateCheckout(){
@@ -113,13 +99,6 @@ document.querySelectorAll('[data-add-sku]').forEach(a=>a.addEventListener('click
  setTimeout(()=>{a.classList.remove('was-added');a.textContent='+ Añadir'},1100);
  toast(`${PRODUCTS[sku].name} añadido · ${count()} ${count()===1?'producto':'productos'} en tu pedido`);
 }));
-// Combos por cultivo: productos de 4 L con precio propio; sin promoción general de 2 x $30.
-document.querySelectorAll('[data-combo]').forEach(button=>button.addEventListener('click',()=>{
- const sku='combo-'+button.dataset.combo;
- if(!PRODUCTS[sku])return;
- cart[sku]=Math.min(50,(cart[sku]||0)+1);
- save();renderCart();toast('Combo GALYON añadido a tu pedido');openCart();
-}));
 document.querySelectorAll('[data-view-cart]').forEach(b=>b.addEventListener('click',openCart));
 $('open-cart').addEventListener('click',openCart);
 $('close-cart').addEventListener('click',closeCart);
@@ -146,7 +125,6 @@ function resetToHome(e) {
  if (nav) nav.classList.remove('is-open');
  if (menu) menu.setAttribute('aria-expanded', 'false');
  document.querySelectorAll('.galyon-modal').forEach(m => m.classList.add('is-dismissed'));
- const dlg = $('combo-lightbox'); if (dlg?.open) dlg.close();
  window.scrollTo(0, 0);
  document.documentElement.scrollTop = 0;
  document.body.scrollTop = 0;
