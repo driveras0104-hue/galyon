@@ -706,7 +706,7 @@ test('Complementary recommendations match the problem and consultation message',
  }
  sim.setData({area:'Finca o plantación',crop:'Papaya',part:'Hojas',symptom:'papaya_mosaico'});
  assert.ok(!sim.result().includes('advisor-complement-products'),'No automatic recovery sale for suspected virus');
- assert.ok(fs.readFileSync(path.join(ROOT_DIR,'index.html'),'utf8').indexOf('class="combo-grid"')<fs.readFileSync(path.join(ROOT_DIR,'index.html'),'utf8').indexOf('class="weekly-offer"'));
+ assert.ok(!/data-add-sku="promo-|bf-announcement|black-friday-promotion/.test(fs.readFileSync(path.join(ROOT_DIR,'index.html'),'utf8')),'Retired campaign is absent from the live catalogue');
 });
 
 // ---------------------------------------------------------------------

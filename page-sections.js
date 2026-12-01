@@ -7,8 +7,8 @@
  const jump=document.querySelector('.page-section-jump');
  const panels=[...document.querySelectorAll('[data-site-panel]')];
  if(!header||!select||!jump||!panels.length)return;
- const names={nosotros:'Nosotros',asesor:'Asesor',combos:'Combos',lineas:'Productos',suelo:'Suelo',garantia:'Acompañamiento'};
- const aliases={'inicio':'nosotros','productos':'lineas','tricho-sustrato':'lineas','humicos':'suelo','fulvicos':'suelo','nodum':'suelo','soluciones-suelo':'suelo','materia-organica':'suelo','analisis':'suelo','acompanamiento':'garantia'};
+ const names={nosotros:'Nosotros',asesor:'Asesor',lineas:'Productos',suelo:'Suelo',garantia:'Acompañamiento'};
+ const aliases={'combos':'lineas','inicio':'nosotros','productos':'lineas','tricho-sustrato':'suelo','humicos':'suelo','fulvicos':'suelo','nodum':'suelo','soluciones-suelo':'suelo','materia-organica':'suelo','analisis':'suelo','acompanamiento':'garantia'};
  const links=[...header.querySelectorAll('.navlinks a[href^="#"]')];
  let current='nosotros';
  function hashId(){try{return decodeURIComponent(location.hash.slice(1));}catch{return '';}}

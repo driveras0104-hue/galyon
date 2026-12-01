@@ -1,23 +1,17 @@
  'use strict';
 const NUMBER = '593968933445';
 const PRODUCTS = {
-  'tricho-trichoderma': {name:'GALYON TRICHO · Trichoderma spp.', line:'tricho', image:'assets/linea-tricho.jpg', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'tricho-trichoderma': {name:'GALYON TRICHO · Trichoderma spp.', line:'tricho', image:'assets/refresh/tricho-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
   'tricho-trichoderma-galon': {name:'GALYON TRICHO · Trichoderma spp. (galón)', line:'tricho', image:'assets/tricho-galon-adaptado.webp', unit:60, unitLabel:'galón', sizeLabel:'4 litros'},
-  'bact-subtilis': {name:'GALYON BACT · Bacillus subtilis', line:'bact', image:'assets/linea-bact.jpg', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'bact-amyloliquefaciens': {name:'GALYON BACT · Bacillus amyloliquefaciens', line:'bact', image:'assets/linea-bact.jpg', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'insecta-bt': {name:'GALYON INSECTA · Bacillus thuringiensis', line:'insecta', image:'assets/linea-insecta.jpg', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'insecta-beauveria': {name:'GALYON INSECTA · Beauveria bassiana', line:'insecta', image:'assets/linea-insecta.jpg', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'insecta-metarhizium': {name:'GALYON INSECTA · Metarhizium anisopliae', line:'insecta', image:'assets/linea-insecta.jpg', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'promo-tricho-nodum': {name:'Black Friday · Estimula y protege', line:'promo', image:'assets/black-friday-tricho-nodum.webp', unit:40, regularPrice:80, unitLabel:'combo', sizeLabel:'3 botellas de TRICHO de 1 L + 1 NODUM de 250 g', freeShipping:true},
-  'promo-nodum-doble': {name:'Black Friday · NODUM, tu aliado para los días secos', line:'promo', image:'assets/black-friday-nodum-doble.webp', unit:30, regularPrice:40, unitLabel:'combo', sizeLabel:'2 paquetes de NODUM de 250 g', freeShipping:true},
+  'bact-subtilis': {name:'GALYON BACT · Bacillus subtilis', line:'bact', image:'assets/refresh/subtilis-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'bact-amyloliquefaciens': {name:'GALYON BACT · Bacillus amyloliquefaciens', line:'bact', image:'assets/refresh/amyloliquefaciens-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'insecta-bt': {name:'GALYON INSECTA · Bacillus thuringiensis', line:'insecta', image:'assets/refresh/bt-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'insecta-beauveria': {name:'GALYON INSECTA · Beauveria bassiana', line:'insecta', image:'assets/refresh/beauveria-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'insecta-metarhizium': {name:'GALYON INSECTA · Metarhizium anisopliae', line:'insecta', image:'assets/refresh/metarhizium-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
   'acidos-humicos-1kg': {name:'Ácidos Húmicos 50 %', line:'humicos', image:'assets/acidos-humicos-empaque.webp?v=5.8.0', unit:12, unitLabel:'paquete', sizeLabel:'1 kg'},
   'acidos-fulvicos-1kg': {name:'Ácidos Fúlvicos 60 %', line:'fulvicos', image:'assets/acidos-fulvicos-etiqueta-tecnica-1kg.webp?v=5.8.4', unit:20, unitLabel:'paquete', sizeLabel:'1 kg'},
   'nodum-250g': {name:'GALYON NODUM · Bioestimulante de algas marinas', line:'nodum', image:'assets/nodum-250g-contorno-limpio.webp', unit:20, unitLabel:'paquete', sizeLabel:'250 g'},
   'tricho-sustrato-1kg': {name:'GALYON TRICHO en sustrato sólido', line:'tricho', image:'assets/tricho-sustrato-etiqueta-1kg.webp?v=5.8.17', unit:25, unitLabel:'paquete', sizeLabel:'1 kg'},
-  'combo-cacao': {freeShipping:true, name:'Cacao Vital · 2 L TRICHO + 2 L BACT', line:'combo', image:'assets/linea-tricho.jpg', unit:60, unitLabel:'combo', sizeLabel:'4 litros'},
-  'combo-mango': {freeShipping:true, name:'Mango Selecto · 2 L BACT + 2 L INSECTA', line:'combo', image:'assets/linea-bact.jpg', unit:60, unitLabel:'combo', sizeLabel:'4 litros'},
-  'combo-cana': {freeShipping:true, name:'Caña Productiva · 2 L BACT + 2 L INSECTA', line:'combo', image:'assets/linea-insecta.jpg', unit:60, unitLabel:'combo', sizeLabel:'4 litros'},
-  'combo-banano': {freeShipping:true, name:'Banano Próspero · 2 L TRICHO + 2 L BACT', line:'combo', image:'assets/linea-tricho.jpg', unit:60, unitLabel:'combo', sizeLabel:'4 litros'}
 };
 const $ = id => document.getElementById(id);
 let cart = {};
@@ -28,23 +22,18 @@ try {
     if(Number.isInteger(n) && n>0 && n<=50) cart[sku]=n;
   }
 } catch(e) {}
+// Retira las ofertas finalizadas del carrito guardado y conserva los productos vigentes.
+save();
 function save(){try{localStorage.setItem('galyon_cart_v20', JSON.stringify(cart));}catch(e){}}
 function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
 const STANDARD_SHIPPING=5;
 function money(value){return '$'+Number(value).toLocaleString('es-EC',{maximumFractionDigits:2});}
 function cartEntries(){return Object.entries(cart).filter(([sku,qty])=>PRODUCTS[sku]&&qty>0);}
 function subtotal(){return cartEntries().reduce((sum,[sku,qty])=>sum+PRODUCTS[sku].unit*qty,0);}
-function cartSavings(){return cartEntries().reduce((sum,[sku,qty])=>sum+Math.max(0,(PRODUCTS[sku].regularPrice||PRODUCTS[sku].unit)-PRODUCTS[sku].unit)*qty,0);}
-function shippingCost(){const rows=cartEntries();return rows.length&&rows.some(([sku])=>!PRODUCTS[sku].freeShipping)?STANDARD_SHIPPING:0;}
+function shippingCost(){return cartEntries().length?STANDARD_SHIPPING:0;}
 function total(){return subtotal()+shippingCost();}
-function shippingCategory(){
- const rows=cartEntries();
- if(!rows.length)return 'Elige productos para calcular el envío';
- if(rows.every(([sku])=>PRODUCTS[sku].freeShipping))return 'Envío gratis en combos GALYON (Ecuador)';
- if(rows.some(([sku])=>PRODUCTS[sku].freeShipping))return 'Envío gratis en combos; envío de otros productos: '+money(STANDARD_SHIPPING);
- return 'Envío de productos individuales: '+money(STANDARD_SHIPPING);
-}
-function shippingShort(){return shippingCost()?money(shippingCost()):'Gratis';}
+function shippingCategory(){return cartEntries().length?'Envío de productos: '+money(STANDARD_SHIPPING):'Elige productos para calcular el envío';}
+function shippingShort(){return money(shippingCost());}
 function syncProductPrices(){
  document.querySelectorAll('[data-product-price]').forEach(el=>{
   const product=PRODUCTS[el.dataset.productPrice];
@@ -54,7 +43,7 @@ function syncProductPrices(){
 function toast(message){const el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2700)}
 function city(){return $('ship-city')?.value.trim()||''}
 function checkoutText(){
- const rows=cartEntries().map(([sku,qty])=>{const p=PRODUCTS[sku];return `• ${qty} × ${p.name} (${p.sizeLabel}) · ${money(p.unit)} c/u · ${money(p.unit*qty)}`+(p.regularPrice?` · Precio regular: ${money(p.regularPrice*qty)} · Ahorro: ${money((p.regularPrice-p.unit)*qty)}`:'');}).join('\n');
+ const rows=cartEntries().map(([sku,qty])=>{const p=PRODUCTS[sku];return `• ${qty} × ${p.name} (${p.sizeLabel}) · ${money(p.unit)} c/u · ${money(p.unit*qty)}`;}).join('\n');
  return `¡Hola, GALYON! Quisiera solicitar estos productos:
 
 ${rows}
@@ -87,7 +76,7 @@ function renderCart(){
   return `<div class="cart-item"><img src="${p.image}" alt="Productos de la línea ${p.line}" loading="lazy"><div class="cart-item-main"><strong>${p.name}</strong><small>${p.sizeLabel||'1 litro'} por unidad · ${money(p.unit)} c/u</small><div class="qty"><button type="button" data-change="${sku}" data-delta="-1" aria-label="Restar una unidad de ${p.name}">−</button><span aria-label="${qty} unidades">${qty}</span><button type="button" data-change="${sku}" data-delta="1" aria-label="Añadir una unidad de ${p.name}">+</button></div><div class="cart-item-price">${money(p.unit*qty)}</div></div></div>`;
  }).join('');
  const deal=$('deal-status');
- if(deal)deal.textContent=shippingCategory()+(cartSavings()?' · Ahorras '+money(cartSavings())+' en productos con Black Friday.':'');
+ if(deal)deal.textContent=shippingCategory();
  $('cart-subtotal').textContent=money(subtotal());
  $('cart-shipping').textContent=shippingShort();
  $('cart-total').textContent=money(total());
@@ -129,13 +118,6 @@ document.querySelectorAll('[data-add-sku]').forEach(a=>a.addEventListener('click
  setTimeout(()=>{a.classList.remove('was-added');a.textContent=originalLabel},1100);
  toast(`${PRODUCTS[sku].name} añadido · ${count()} ${count()===1?'producto':'productos'} en tu pedido`);
 }));
-// Combos por cultivo: productos de 4 L con precio propio; sin promoción general de 2 x $30.
-document.querySelectorAll('[data-combo]').forEach(button=>button.addEventListener('click',()=>{
- const sku='combo-'+button.dataset.combo;
- if(!PRODUCTS[sku])return;
- cart[sku]=Math.min(50,(cart[sku]||0)+1);
- save();renderCart();toast('Combo GALYON añadido a tu pedido');openCart();
-}));
 document.querySelectorAll('[data-view-cart]').forEach(b=>b.addEventListener('click',openCart));
 $('open-cart').addEventListener('click',openCart);
 $('close-cart').addEventListener('click',closeCart);
@@ -163,7 +145,6 @@ function resetToHome(e) {
  if (nav) nav.classList.remove('is-open');
  if (menu) menu.setAttribute('aria-expanded', 'false');
  document.querySelectorAll('.galyon-modal').forEach(m => m.classList.add('is-dismissed'));
- const dlg = $('combo-lightbox'); if (dlg?.open) dlg.close();
  window.scrollTo(0, 0);
  document.documentElement.scrollTop = 0;
  document.body.scrollTop = 0;
