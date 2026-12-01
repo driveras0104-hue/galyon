@@ -8,10 +8,20 @@
   const formulations = {
     tricho: [{
       sku: 'tricho-trichoderma', species: 'Trichoderma spp.', image: 'tricho-1l',
+      label: 'Líquido · 1 litro',
       title: 'Que los hongos del suelo no frenen tu cultivo.',
       description: 'Coloniza la zona de las raíces y compite con hongos del suelo por espacio y alimento. Un aliado desde el establecimiento del cultivo.',
       targets: ['Mal del talluelo', 'Pudriciones de raíces'],
       type: 'Biofungicida y bioestimulante', formats: '1 litro · Galón de 4 litros',
+      art: ['raices', 'raices']
+    }, {
+      sku: 'tricho-sustrato-1kg', species: 'Trichoderma spp.',
+      label: 'Sustrato sólido · 1 kg',
+      imageUrl: 'assets/tricho-sustrato-etiqueta-1kg.webp?v=5.8.17',
+      title: 'El aliado de tus raíces, en formato sólido.',
+      description: 'Trichoderma en sustrato sólido para acompañar el cuidado de raíces y el manejo preventivo de hongos del suelo. Te orientamos sobre su preparación y uso según tu cultivo.',
+      targets: ['Mal del talluelo', 'Pudriciones de raíces'],
+      type: 'Biofungicida y bioestimulante', formats: '1 kg', formulation: 'Sustrato sólido',
       art: ['raices', 'raices']
     }],
     bact: [{
@@ -67,6 +77,8 @@
 
   function showFormulation(index) {
     active = formulations[activeLine][index];
+    const product = PRODUCTS[active.sku];
+    explorer.dataset.productSku = active.sku;
     memories[activeLine] = index;
     selector.querySelectorAll('button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     document.getElementById('explorer-line-name').textContent = 'GALYON ' + lineNames[activeLine];
@@ -78,12 +90,14 @@
       const li = document.createElement('li'); li.textContent = text; return li;
     }));
     const bottle = document.getElementById('explorer-bottle');
-    bottle.src = 'assets/refresh/' + active.image + '.webp';
-    bottle.alt = 'Envase de un litro de GALYON ' + lineNames[activeLine] + ' · ' + active.species;
+    bottle.src = active.imageUrl || 'assets/refresh/' + active.image + '.webp';
+    bottle.alt = product.name + ' · ' + product.sizeLabel;
+    document.getElementById('explorer-price-value').textContent = money(product.unit);
+    document.getElementById('explorer-price-unit').textContent = '/ ' + product.sizeLabel;
     active.art.forEach((name, i) => {
       document.getElementById('explorer-art-' + (i + 1)).src = 'assets/refresh/' + name + '.webp';
     });
-    document.getElementById('explorer-consult').href = 'https://wa.me/593968933445?text=' + encodeURIComponent('Hola, GALYON. Quisiera consultar por ' + active.species + ' para mi cultivo.');
+    document.getElementById('explorer-consult').href = 'https://wa.me/593968933445?text=' + encodeURIComponent('Hola, GALYON. Quisiera consultar por ' + product.name + ' (' + product.sizeLabel + ') para mi cultivo.');
     document.getElementById('explorer-fact-type').textContent = active.type;
     document.getElementById('explorer-fact-species').textContent = active.species;
     document.getElementById('explorer-fact-formats').textContent = active.formats;
@@ -95,13 +109,14 @@
     document.getElementById('explorer-fact-sheet').href = active.sheet || '#lineas';
     clearTimeout(addTimer);
     add.textContent = 'Añadir a mi pedido';
-    add.setAttribute('aria-label', 'Añadir un litro de ' + active.species + ' al pedido');
-    status.textContent = 'GALYON ' + lineNames[activeLine] + ': ' + active.species;
+    add.setAttribute('aria-label', 'Añadir ' + product.sizeLabel + ' de ' + product.name + ' al pedido');
+    status.textContent = product.name + ' · ' + product.sizeLabel;
   }
 
   function showLine(line) {
     activeLine = line;
     explorer.dataset.line = line;
+    selector.setAttribute('aria-label', line === 'tricho' ? 'Elige una presentación' : 'Elige un microorganismo');
     document.getElementById('explorer-panel').setAttribute('aria-labelledby', 'explorer-tab-' + line);
     lineTabs.forEach(tab => {
       const selected = tab.dataset.explorerLine === line;
@@ -109,7 +124,7 @@
     });
     selector.replaceChildren(...formulations[line].map((formulation, index) => {
       const button = document.createElement('button');
-      button.type = 'button'; button.textContent = formulation.species;
+      button.type = 'button'; button.textContent = formulation.label || formulation.species;
       button.addEventListener('click', () => showFormulation(index));
       return button;
     }));
@@ -132,7 +147,7 @@
 
   add.addEventListener('click', () => {
     change(active.sku, 1);
-    toast(active.species + ' añadido a tu pedido');
+    toast(PRODUCTS[active.sku].name + ' añadido a tu pedido');
     add.textContent = 'Añadido a tu pedido';
     clearTimeout(addTimer);
     addTimer = setTimeout(() => { add.textContent = 'Añadir a mi pedido'; }, 1400);
