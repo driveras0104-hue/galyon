@@ -1,13 +1,13 @@
  'use strict';
 const NUMBER = '593968933445';
 const PRODUCTS = {
-  'tricho-trichoderma': {name:'GALYON TRICHO · Trichoderma spp.', line:'tricho', image:'assets/linea-tricho.jpg', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'tricho-trichoderma': {name:'GALYON TRICHO · Trichoderma spp.', line:'tricho', image:'assets/refresh/tricho-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
   'tricho-trichoderma-galon': {name:'GALYON TRICHO · Trichoderma spp. (galón)', line:'tricho', image:'assets/tricho-galon-adaptado.webp', unit:60, unitLabel:'galón', sizeLabel:'4 litros'},
-  'bact-subtilis': {name:'GALYON BACT · Bacillus subtilis', line:'bact', image:'assets/linea-bact.jpg', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'bact-amyloliquefaciens': {name:'GALYON BACT · Bacillus amyloliquefaciens', line:'bact', image:'assets/linea-bact.jpg', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'insecta-bt': {name:'GALYON INSECTA · Bacillus thuringiensis', line:'insecta', image:'assets/linea-insecta.jpg', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'insecta-beauveria': {name:'GALYON INSECTA · Beauveria bassiana', line:'insecta', image:'assets/linea-insecta.jpg', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'insecta-metarhizium': {name:'GALYON INSECTA · Metarhizium anisopliae', line:'insecta', image:'assets/linea-insecta.jpg', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'bact-subtilis': {name:'GALYON BACT · Bacillus subtilis', line:'bact', image:'assets/refresh/subtilis-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'bact-amyloliquefaciens': {name:'GALYON BACT · Bacillus amyloliquefaciens', line:'bact', image:'assets/refresh/amyloliquefaciens-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'insecta-bt': {name:'GALYON INSECTA · Bacillus thuringiensis', line:'insecta', image:'assets/refresh/bt-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'insecta-beauveria': {name:'GALYON INSECTA · Beauveria bassiana', line:'insecta', image:'assets/refresh/beauveria-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'insecta-metarhizium': {name:'GALYON INSECTA · Metarhizium anisopliae', line:'insecta', image:'assets/refresh/metarhizium-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
   'combo-cacao': {name:'GALYON CACAO TITÁN · 2 L TRICHO + 2 L BACT', line:'combo', image:'assets/linea-tricho.jpg', unit:70, unitLabel:'combo', sizeLabel:'4 litros'},
   'combo-mango': {name:'GALYON MANGO FURIOSO · 2 L BACT + 2 L INSECTA', line:'combo', image:'assets/linea-bact.jpg', unit:70, unitLabel:'combo', sizeLabel:'4 litros'},
   'combo-cana': {name:'GALYON CAÑA BRAVA · 2 L BACT + 2 L INSECTA', line:'combo', image:'assets/linea-insecta.jpg', unit:70, unitLabel:'combo', sizeLabel:'4 litros'},
