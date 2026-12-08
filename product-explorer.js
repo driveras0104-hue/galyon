@@ -108,9 +108,10 @@
     document.getElementById('explorer-fact-sheet-row').hidden = !active.sheet;
     document.getElementById('explorer-fact-sheet').href = active.sheet || '#lineas';
     clearTimeout(addTimer);
-    add.textContent = 'Añadir a mi pedido';
-    add.setAttribute('aria-label', 'Añadir ' + product.sizeLabel + ' de ' + product.name + ' al pedido');
-    status.textContent = product.name + ' · ' + product.sizeLabel;
+    add.disabled = !isAvailable(active.sku);
+    add.textContent = add.disabled ? 'Sin existencias' : 'Añadir a mi pedido';
+    add.setAttribute('aria-label', add.disabled ? product.name + ': sin existencias' : 'Añadir ' + product.sizeLabel + ' de ' + product.name + ' al pedido');
+    status.textContent = product.name + ' · ' + product.sizeLabel + (add.disabled ? ' · Sin existencias' : '');
   }
 
   function showLine(line) {
@@ -146,6 +147,7 @@
   });
 
   add.addEventListener('click', () => {
+    if(!isAvailable(active.sku))return;
     change(active.sku, 1);
     toast(PRODUCTS[active.sku].name + ' añadido a tu pedido');
     add.textContent = 'Añadido a tu pedido';

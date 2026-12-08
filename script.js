@@ -3,36 +3,40 @@ const NUMBER = '593968933445';
 const PRODUCTS = {
   'tricho-trichoderma': {name:'GALYON TRICHO · Trichoderma spp.', line:'tricho', image:'assets/refresh/tricho-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
   'tricho-trichoderma-galon': {name:'GALYON TRICHO · Trichoderma spp. (galón)', line:'tricho', image:'assets/tricho-galon-adaptado.webp', unit:60, unitLabel:'galón', sizeLabel:'4 litros'},
-  'bact-subtilis': {name:'GALYON BACT · Bacillus subtilis', line:'bact', image:'assets/refresh/subtilis-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'bact-amyloliquefaciens': {name:'GALYON BACT · Bacillus amyloliquefaciens', line:'bact', image:'assets/refresh/amyloliquefaciens-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'insecta-bt': {name:'GALYON INSECTA · Bacillus thuringiensis', line:'insecta', image:'assets/refresh/bt-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'insecta-beauveria': {name:'GALYON INSECTA · Beauveria bassiana', line:'insecta', image:'assets/refresh/beauveria-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
-  'insecta-metarhizium': {name:'GALYON INSECTA · Metarhizium anisopliae', line:'insecta', image:'assets/refresh/metarhizium-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'bact-subtilis': {available:false, name:'GALYON BACT · Bacillus subtilis', line:'bact', image:'assets/refresh/subtilis-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'bact-amyloliquefaciens': {available:false, name:'GALYON BACT · Bacillus amyloliquefaciens', line:'bact', image:'assets/refresh/amyloliquefaciens-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'insecta-bt': {available:false, name:'GALYON INSECTA · Bacillus thuringiensis', line:'insecta', image:'assets/refresh/bt-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'insecta-beauveria': {available:false, name:'GALYON INSECTA · Beauveria bassiana', line:'insecta', image:'assets/refresh/beauveria-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
+  'insecta-metarhizium': {available:false, name:'GALYON INSECTA · Metarhizium anisopliae', line:'insecta', image:'assets/refresh/metarhizium-1l.webp', unit:20, unitLabel:'litro', sizeLabel:'1 litro'},
   'acidos-humicos-1kg': {name:'Ácidos Húmicos 50 %', line:'humicos', image:'assets/acidos-humicos-empaque.webp?v=5.8.0', unit:12, unitLabel:'paquete', sizeLabel:'1 kg'},
   'acidos-fulvicos-1kg': {name:'Ácidos Fúlvicos 60 %', line:'fulvicos', image:'assets/acidos-fulvicos-etiqueta-tecnica-1kg.webp?v=5.8.4', unit:20, unitLabel:'paquete', sizeLabel:'1 kg'},
   'nodum-250g': {name:'GALYON NODUM · Bioestimulante de algas marinas', line:'nodum', image:'assets/nodum-250g-contorno-limpio.webp', unit:20, unitLabel:'paquete', sizeLabel:'250 g'},
   'tricho-sustrato-1kg': {name:'GALYON TRICHO en sustrato sólido', line:'tricho', image:'assets/tricho-sustrato-etiqueta-1kg.webp?v=5.8.17', unit:25, unitLabel:'paquete', sizeLabel:'1 kg'},
+  'pack-tricho-nodum': {name:'Protege y estimula · 2 L de GALYON TRICHO + 1 NODUM de 250 g', line:'tricho', image:'assets/refresh/tricho-1l.webp', unit:35, unitLabel:'combo', sizeLabel:'2 botellas de 1 L + 1 funda de 250 g', freeShipping:true},
+  'pack-nodum-doble': {name:'GALYON NODUM doble · 2 fundas de 250 g', line:'nodum', image:'assets/nodum-250g-contorno-limpio.webp', unit:35, unitLabel:'combo', sizeLabel:'2 fundas de 250 g (500 g en total)', freeShipping:true},
 };
+function isAvailable(sku){return !!PRODUCTS[sku] && PRODUCTS[sku].available!==false;}
 const $ = id => document.getElementById(id);
 let cart = {};
 try {
   const saved = JSON.parse(localStorage.getItem('galyon_cart_v20') || '{}');
   for (const sku of Object.keys(PRODUCTS)) {
     const n = Number(saved[sku]);
-    if(Number.isInteger(n) && n>0 && n<=50) cart[sku]=n;
+    if(isAvailable(sku) && Number.isInteger(n) && n>0 && n<=50) cart[sku]=n;
   }
 } catch(e) {}
-// Retira las ofertas finalizadas del carrito guardado y conserva los productos vigentes.
+// Retira ofertas finalizadas y productos sin existencias del carrito guardado.
 save();
 function save(){try{localStorage.setItem('galyon_cart_v20', JSON.stringify(cart));}catch(e){}}
 function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
 const STANDARD_SHIPPING=5;
 function money(value){return '$'+Number(value).toLocaleString('es-EC',{maximumFractionDigits:2});}
-function cartEntries(){return Object.entries(cart).filter(([sku,qty])=>PRODUCTS[sku]&&qty>0);}
+function cartEntries(){return Object.entries(cart).filter(([sku,qty])=>isAvailable(sku)&&qty>0);}
 function subtotal(){return cartEntries().reduce((sum,[sku,qty])=>sum+PRODUCTS[sku].unit*qty,0);}
-function shippingCost(){return cartEntries().length?STANDARD_SHIPPING:0;}
+function hasFreeShipping(){return cartEntries().some(([sku])=>PRODUCTS[sku].freeShipping);}
+function shippingCost(){return cartEntries().length&&!hasFreeShipping()?STANDARD_SHIPPING:0;}
 function total(){return subtotal()+shippingCost();}
-function shippingCategory(){return cartEntries().length?'Envío de productos: '+money(STANDARD_SHIPPING):'Elige productos para calcular el envío';}
+function shippingCategory(){return !cartEntries().length?'Elige productos para calcular el envío':hasFreeShipping()?'Envío gratis incluido con tu combo':'Envío de productos: '+money(STANDARD_SHIPPING);}
 function shippingShort(){return money(shippingCost());}
 function syncProductPrices(){
  document.querySelectorAll('[data-product-price]').forEach(el=>{
@@ -71,7 +75,7 @@ function renderCart(){
  $('empty-cart').hidden=n!==0;
  $('drawer-footer').hidden=n===0;
  document.querySelectorAll('.formulations-cart-count').forEach(el=>el.textContent=n);
- $('cart-items').innerHTML=Object.entries(cart).filter(([sku,qty])=>PRODUCTS[sku]&&qty>0).map(([sku,qty])=>{
+ $('cart-items').innerHTML=Object.entries(cart).filter(([sku,qty])=>isAvailable(sku)&&qty>0).map(([sku,qty])=>{
   const p=PRODUCTS[sku];
   return `<div class="cart-item"><img src="${p.image}" alt="Productos de la línea ${p.line}" loading="lazy"><div class="cart-item-main"><strong>${p.name}</strong><small>${p.sizeLabel||'1 litro'} por unidad · ${money(p.unit)} c/u</small><div class="qty"><button type="button" data-change="${sku}" data-delta="-1" aria-label="Restar una unidad de ${p.name}">−</button><span aria-label="${qty} unidades">${qty}</span><button type="button" data-change="${sku}" data-delta="1" aria-label="Añadir una unidad de ${p.name}">+</button></div><div class="cart-item-price">${money(p.unit*qty)}</div></div></div>`;
  }).join('');
@@ -84,7 +88,7 @@ function renderCart(){
  updateCheckout();
 }
 function change(sku,delta){
- if(!PRODUCTS[sku])return;
+ if(!isAvailable(sku))return;
  const next=Math.max(0,Math.min(50,(cart[sku]||0)+delta));
  if(next)cart[sku]=next;else delete cart[sku];
  save();renderCart();
@@ -109,7 +113,7 @@ function whatsapp(text){location.href=`https://wa.me/${NUMBER}?text=${encodeURIC
 // Add buttons never redirect to WhatsApp.
 document.querySelectorAll('[data-add-sku]').forEach(a=>a.addEventListener('click',e=>{
  const sku=a.dataset.addSku;
- if(!PRODUCTS[sku]) return;
+ if(!isAvailable(sku)){e.preventDefault();return;}
  e.preventDefault(); change(sku,1);
  if(!a.dataset.addLabel)a.dataset.addLabel=a.textContent;
  const originalLabel=a.dataset.addLabel;

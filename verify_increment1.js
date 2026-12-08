@@ -92,15 +92,15 @@ function cartScenario(savedCart) {
   return {read: expression => vm.runInContext(expression, sandbox), values};
 }
 
-test('A saved cart discards expired combos while preserving individual products', () => {
+test('A saved cart discards expired combos and sold-out products while preserving available products', () => {
   const scenario = cartScenario({'combo-cacao': 1, 'combo-mango': 2, 'tricho-trichoderma': 2, 'bact-subtilis': 2});
   const current = JSON.parse(scenario.read('JSON.stringify(cart)'));
-  assert.deepStrictEqual(current, {'tricho-trichoderma': 2, 'bact-subtilis': 2});
+  assert.deepStrictEqual(current, {'tricho-trichoderma': 2});
   assert.deepStrictEqual(JSON.parse(scenario.values.get('galyon_cart_v20')), current);
 });
 
 test('Four individual liters cost $80 plus the existing $5 delivery charge', () => {
-  const scenario = cartScenario({'tricho-trichoderma': 2, 'bact-subtilis': 2});
+  const scenario = cartScenario({'tricho-trichoderma': 4});
   assert.strictEqual(scenario.read('subtotal()'), 80);
   assert.strictEqual(scenario.read('total()'), 85);
   assert.strictEqual(scenario.read("PRODUCTS['tricho-trichoderma-galon'].unit"), 60);
@@ -114,9 +114,9 @@ test('An old promotional-only cart becomes empty and does not promise free shipp
 });
 
 test('WhatsApp checkout lists current products and delivery to be confirmed', () => {
-  const scenario = cartScenario({'combo-cana': 1, 'bact-subtilis': 1});
+  const scenario = cartScenario({'combo-cana': 1, 'tricho-trichoderma': 1});
   const message = scenario.read('checkoutText()');
-  assert.match(message, /Bacillus subtilis/);
+  assert.match(message, /Trichoderma spp/);
   assert.match(message, /Subtotal de productos: \$20/);
   assert.match(message, /Envío: \$5/);
   assert.match(message, /Total del pedido: \$25/);
@@ -124,9 +124,15 @@ test('WhatsApp checkout lists current products and delivery to be confirmed', ()
   assert.doesNotMatch(message, /combo|gratis|\$70/i);
 });
 
-test('The page contains no retired combo purchases, sale prices or free-shipping offers', () => {
-  assert.doesNotMatch(indexHtml, /id=["']combos["']|data-combo|envío gratis|<del>/i);
+test('The page excludes retired campaigns and contains the two current free-shipping offers', () => {
+  assert.doesNotMatch(indexHtml, /id=["']combos["']|data-combo|Black Friday|<del>/i);
   assert.doesNotMatch(scriptJs, /combo-cacao|combo-mango|combo-cana|combo-banano/);
+  for(const sku of ['pack-tricho-nodum','pack-nodum-doble']) {
+    assert.ok(indexHtml.includes('data-add-sku="'+sku+'"'));
+    const promo=cartScenario({[sku]:1});
+    assert.strictEqual(promo.read('total()'),35);
+    assert.match(promo.read('shippingCategory()'),/gratis/i);
+  }
 });
 
 test('TRICHO in solid substrate is the last section before the footer', () => {

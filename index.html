@@ -42,8 +42,8 @@
 @media(max-width:540px){#nosotros .galyon-showcase .identity-photo{min-height:0}#nosotros .galyon-showcase .identity-photo figcaption{font-size:9px;left:9px;bottom:10px}}
 </style>
   <link rel="stylesheet" href="suelo-redesign.css?v=20261124-precios" />
-  <link rel="stylesheet" href="refresh.css?v=20261201-productos-v2" />
-  <meta name="galyon-release" content="20261201-xavier-productos-sustrato-nodum" />
+  <link rel="stylesheet" href="refresh.css?v=20261208-stock-combos" />
+  <meta name="galyon-release" content="20261208-xavier-stock-combos" />
 </head>
 <body>
   <div class="topline" id="inicio"><span>Biotecnología aplicada al agro y al ambiente</span><span>Envíos a todo Ecuador <span class="icon-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12L12 4"></path><path d="M6 4h6v6"></path></svg></span></span></div>
@@ -118,16 +118,37 @@
 
     
 <div class="catalog-chapter" data-site-panel="lineas">
+<section class="campaign-offers section" id="promociones" aria-labelledby="campaign-title">
+ <div class="wrap">
+  <div class="section-heading"><div><span class="eyebrow">COMBOS GALYON · ENVÍO GRATIS</span><h2 id="campaign-title">Más apoyo para tu cultivo.</h2></div><p>Elige tu combo y recibe orientación para aplicarlo según tu cultivo.</p></div>
+  <div class="campaign-grid">
+   <article class="campaign-card">
+    <div class="campaign-packshots"><img src="assets/refresh/tricho-1l.webp" alt="Primera botella de TRICHO de 1 litro" loading="lazy"><img src="assets/refresh/tricho-1l.webp" alt="Segunda botella de TRICHO de 1 litro" loading="lazy"><img src="assets/nodum-250g-contorno-limpio.webp" alt="NODUM de 250 gramos" loading="lazy"></div>
+    <h3>Protege y estimula</h3><p class="campaign-contents">2 L de TRICHO + 1 NODUM de 250 g</p><p>Protección biológica y apoyo frente al estrés del cultivo.</p>
+    <div class="campaign-price"><strong data-product-price="pack-tricho-nodum">$35</strong><span>Envío gratis</span></div>
+    <button class="btn btn-dark" type="button" data-add-sku="pack-tricho-nodum">Añadir combo a mi pedido</button>
+   </article>
+   <article class="campaign-card">
+    <div class="campaign-packshots campaign-packshots-nodum"><img src="assets/nodum-250g-contorno-limpio.webp" alt="Primera funda de NODUM de 250 gramos" loading="lazy"><img src="assets/nodum-250g-contorno-limpio.webp" alt="Segunda funda de NODUM de 250 gramos" loading="lazy"></div>
+    <h3>Dale un impulso a tu cultivo</h3><p class="campaign-contents">2 NODUM de 250 g · 500 g en total</p><p>Bioestimulación para acompañar el desarrollo de tu cultivo.</p>
+    <div class="campaign-price"><strong data-product-price="pack-nodum-doble">$35</strong><span>Envío gratis</span></div>
+    <button class="btn btn-dark" type="button" data-add-sku="pack-nodum-doble">Añadir combo a mi pedido</button>
+   </article>
+  </div>
+  <p class="campaign-note">El envío es gratis para los pedidos que incluyan cualquiera de estos combos. Te orientamos sobre su uso por WhatsApp.</p>
+ </div>
+</section>
+
 <section class="product-explorer section" id="lineas" data-line="tricho" aria-labelledby="explorer-heading">
   <div class="wrap">
     <div class="section-heading">
       <div><div class="eyebrow">Nuestras líneas</div><h2 id="explorer-heading">Elige el aliado para tu cultivo.</h2></div>
-      <p>Conoce cómo trabaja cada formulación y encuentra la indicada para tu campo. <a class="explorer-nodum-link" href="#nodum">También GALYON NODUM</a></p>
+      <p><a class="explorer-nodum-link" href="#promociones">Ver combos de $35 con envío gratis</a>. Conoce cómo trabaja cada formulación y encuentra la indicada para tu campo. <a class="explorer-nodum-link" href="#nodum">También GALYON NODUM</a></p>
     </div>
     <div class="explorer-lines" role="tablist" aria-label="Líneas de bioinsumos">
       <button type="button" id="explorer-tab-tricho" role="tab" aria-selected="true" aria-controls="explorer-panel" data-explorer-line="tricho">TRICHO</button>
-      <button type="button" id="explorer-tab-bact" role="tab" aria-selected="false" aria-controls="explorer-panel" tabindex="-1" data-explorer-line="bact">BACT</button>
-      <button type="button" id="explorer-tab-insecta" role="tab" aria-selected="false" aria-controls="explorer-panel" tabindex="-1" data-explorer-line="insecta">INSECTA</button>
+      <button type="button" id="explorer-tab-bact" role="tab" aria-selected="false" aria-controls="explorer-panel" tabindex="-1" data-explorer-line="bact">BACT <small>Sin existencias</small></button>
+      <button type="button" id="explorer-tab-insecta" role="tab" aria-selected="false" aria-controls="explorer-panel" tabindex="-1" data-explorer-line="insecta">INSECTA <small>Sin existencias</small></button>
     </div>
     <div id="explorer-panel" role="tabpanel" aria-labelledby="explorer-tab-tricho">
       <div class="explorer-formulations" id="explorer-formulations" role="group" aria-label="Elige una presentación">
@@ -266,7 +287,7 @@
         <details name="galyon-acompanamiento">
           <summary>¿Cuánto cuesta el envío?</summary>
           <div class="support-answer">
-            <p>Realizamos envíos a todo el Ecuador. El envío de productos cuesta <strong>$5</strong>. Los tiempos de entrega se coordinan antes de confirmar el pedido.</p>
+            <p>Realizamos envíos a todo el Ecuador. Los pedidos que incluyan cualquiera de los combos de esta campaña tienen <strong>envío gratis</strong>. Para los demás pedidos, el envío cuesta <strong>$5</strong>. Los tiempos de entrega se coordinan antes de confirmar el pedido.</p>
           </div>
         </details>
         <details name="galyon-acompanamiento">
@@ -324,14 +345,14 @@
 <img class="tricho-gallery-slide" src="assets/bact-microscopio.webp" alt="Vista microscópica ilustrativa de bacterias de morfología bacilar" loading="lazy" />
 <img class="tricho-gallery-slide" src="assets/bact-aplicacion-cacao.webp" alt="Aplicación ilustrativa de un producto agrícola sobre mazorcas de cacao" loading="lazy" />
 <img class="tricho-gallery-slide" src="assets/bact-cultivo.webp" alt="Cultivo de maíz vigoroso al atardecer, imagen ilustrativa" loading="lazy" /></div><div class="tricho-gallery-controls"><button class="tricho-gallery-prev" type="button" aria-label="Foto anterior">‹</button><span class="tricho-gallery-dots" aria-label="Elegir fotografía"><button type="button" class="is-current" data-slide="0" aria-label="Foto 1" aria-current="true"></button><button type="button" data-slide="1" aria-label="Foto 2"></button><button type="button" data-slide="2" aria-label="Foto 3"></button><button type="button" data-slide="3" aria-label="Foto 4"></button></span><button class="tricho-gallery-next" type="button" aria-label="Foto siguiente">›</button></div></div></div>
-<div class="galyon-modal-copy"><span class="galyon-modal-eyebrow">CONOCE NUESTRA LÍNEA · GALYON BACT</span><h2 id="titulo-bact">Bacterias benéficas. Protección bien dirigida.</h2><p>GALYON BACT reúne formulaciones de Bacillus subtilis y Bacillus amyloliquefaciens. Elegimos la bacteria según el problema del cultivo para complementar la prevención de enfermedades compatibles y el aprovechamiento de nutrientes.</p><div class="formulations" id="opciones-bact">
+<div class="galyon-modal-copy"><span class="galyon-modal-eyebrow">CONOCE NUESTRA LÍNEA · GALYON BACT</span><p class="stock-notice">Sin existencias por el momento.</p><h2 id="titulo-bact">Bacterias benéficas. Protección bien dirigida.</h2><p>GALYON BACT reúne formulaciones de Bacillus subtilis y Bacillus amyloliquefaciens. Elegimos la bacteria según el problema del cultivo para complementar la prevención de enfermedades compatibles y el aprovechamiento de nutrientes.</p><div class="formulations" id="opciones-bact">
   <div class="formulations-heading"><div><span class="formulations-kicker">FORMULACIONES DE LA LÍNEA</span><h3>Elige tu formulación</h3></div><span class="formulations-from">Desde <b data-product-price="bact-subtilis">$20</b> / litro</span></div>
   <div class="formulation-item">
   <div class="formulation-copy"><strong><em>Bacillus subtilis</em></strong><small>Manejo preventivo de enfermedades causadas por patógenos susceptibles.</small><span class="formulation-format">Presentación: 1 litro</span></div>
-  <div class="formulation-purchase"><span class="formulation-price"><b data-product-price="bact-subtilis">$20</b><small>/ litro</small></span><button type="button" class="formulation-add" data-add-sku="bact-subtilis" aria-label="Añadir un litro de Bacillus subtilis al carrito">+ Añadir</button></div>
+  <div class="formulation-purchase"><span class="formulation-price"><b data-product-price="bact-subtilis">$20</b><small>/ litro</small></span><button type="button" class="formulation-add" data-add-sku="bact-subtilis" aria-label="Añadir un litro de Bacillus subtilis al carrito" disabled aria-disabled="true">Sin existencias</button></div>
 </div><div class="formulation-item">
   <div class="formulation-copy"><strong><em>Bacillus amyloliquefaciens</em></strong><small>Protección biológica del cultivo y apoyo al aprovechamiento de nutrientes.</small><span class="formulation-format">Presentación: 1 litro</span></div>
-  <div class="formulation-purchase"><span class="formulation-price"><b data-product-price="bact-amyloliquefaciens">$20</b><small>/ litro</small></span><button type="button" class="formulation-add" data-add-sku="bact-amyloliquefaciens" aria-label="Añadir un litro de Bacillus amyloliquefaciens al carrito">+ Añadir</button></div>
+  <div class="formulation-purchase"><span class="formulation-price"><b data-product-price="bact-amyloliquefaciens">$20</b><small>/ litro</small></span><button type="button" class="formulation-add" data-add-sku="bact-amyloliquefaciens" aria-label="Añadir un litro de Bacillus amyloliquefaciens al carrito" disabled aria-disabled="true">Sin existencias</button></div>
 </div>
   <p class="formulations-help">¿No sabes cuál elegir? Te orientamos gratuitamente por WhatsApp antes de confirmar tu pedido.</p>
   <button type="button" class="formulations-view-cart" data-view-cart="true">Ver mi pedido <span aria-hidden="true">→</span> <span class="formulations-cart-count" aria-live="polite">0</span></button>
@@ -346,29 +367,29 @@
 <img class="tricho-gallery-slide" src="assets/insecta-oruga.webp" alt="Oruga sobre una hoja de caña dañada" loading="lazy" />
 <img class="tricho-gallery-slide" src="assets/insecta-oruga-hongo.webp" alt="Ilustración de oruga colonizada por un hongo" loading="lazy" />
 <img class="tricho-gallery-slide" src="assets/insecta-cana-sana.webp" alt="Cultivo sano de caña de azúcar, imagen ilustrativa" loading="lazy" /></div><div class="tricho-gallery-controls"><button class="tricho-gallery-prev" type="button" aria-label="Foto anterior">‹</button><span class="tricho-gallery-dots" aria-label="Elegir fotografía"><button type="button" class="is-current" data-slide="0" aria-label="Foto 1" aria-current="true"></button><button type="button" data-slide="1" aria-label="Foto 2"></button><button type="button" data-slide="2" aria-label="Foto 3"></button><button type="button" data-slide="3" aria-label="Foto 4"></button></span><button class="tricho-gallery-next" type="button" aria-label="Foto siguiente">›</button></div></div></div>
-<div class="galyon-modal-copy"><span class="galyon-modal-eyebrow">CONOCE NUESTRA LÍNEA · GALYON INSECTA</span><h2 id="titulo-insecta">Tu esfuerzo no es alimento para las plagas</h2><p>No dejes que las plagas se queden con el trabajo de tu temporada. GALYON INSECTA aporta soluciones microbiológicas dirigidas a insectos susceptibles para reducir la presión de plagas sobre tu cultivo.</p><div class="formulations" id="opciones-insecta">
+<div class="galyon-modal-copy"><span class="galyon-modal-eyebrow">CONOCE NUESTRA LÍNEA · GALYON INSECTA</span><p class="stock-notice">Sin existencias por el momento.</p><h2 id="titulo-insecta">Tu esfuerzo no es alimento para las plagas</h2><p>No dejes que las plagas se queden con el trabajo de tu temporada. GALYON INSECTA aporta soluciones microbiológicas dirigidas a insectos susceptibles para reducir la presión de plagas sobre tu cultivo.</p><div class="formulations" id="opciones-insecta">
   <div class="formulations-heading"><div><span class="formulations-kicker">FORMULACIONES DE LA LÍNEA</span><h3>Elige tu formulación</h3></div><span class="formulations-from">Desde <b data-product-price="insecta-bt">$20</b> / litro</span></div>
   <div class="formulation-item">
   <div class="formulation-copy"><strong><em>Bacillus thuringiensis</em></strong><small>Manejo biológico de larvas susceptibles.</small><span class="formulation-format">Presentación: 1 litro</span></div>
-  <div class="formulation-purchase"><span class="formulation-price"><b data-product-price="insecta-bt">$20</b><small>/ litro</small></span><button type="button" class="formulation-add" data-add-sku="insecta-bt" aria-label="Añadir un litro de Bacillus thuringiensis al carrito">+ Añadir</button></div>
+  <div class="formulation-purchase"><span class="formulation-price"><b data-product-price="insecta-bt">$20</b><small>/ litro</small></span><button type="button" class="formulation-add" data-add-sku="insecta-bt" aria-label="Añadir un litro de Bacillus thuringiensis al carrito" disabled aria-disabled="true">Sin existencias</button></div>
 </div><div class="formulation-item">
   <div class="formulation-copy"><strong><em>Beauveria bassiana</em></strong><small>Manejo biológico de determinadas plagas de insectos.</small><span class="formulation-format">Presentación: 1 litro</span></div>
-  <div class="formulation-purchase"><span class="formulation-price"><b data-product-price="insecta-beauveria">$20</b><small>/ litro</small></span><button type="button" class="formulation-add" data-add-sku="insecta-beauveria" aria-label="Añadir un litro de Beauveria bassiana al carrito">+ Añadir</button></div>
+  <div class="formulation-purchase"><span class="formulation-price"><b data-product-price="insecta-beauveria">$20</b><small>/ litro</small></span><button type="button" class="formulation-add" data-add-sku="insecta-beauveria" aria-label="Añadir un litro de Beauveria bassiana al carrito" disabled aria-disabled="true">Sin existencias</button></div>
 </div><div class="formulation-item">
   <div class="formulation-copy"><strong><em>Metarhizium anisopliae</em></strong><small>Manejo biológico de determinados insectos plaga.</small><span class="formulation-format">Presentación: 1 litro</span></div>
-  <div class="formulation-purchase"><span class="formulation-price"><b data-product-price="insecta-metarhizium">$20</b><small>/ litro</small></span><button type="button" class="formulation-add" data-add-sku="insecta-metarhizium" aria-label="Añadir un litro de Metarhizium anisopliae al carrito">+ Añadir</button></div>
+  <div class="formulation-purchase"><span class="formulation-price"><b data-product-price="insecta-metarhizium">$20</b><small>/ litro</small></span><button type="button" class="formulation-add" data-add-sku="insecta-metarhizium" aria-label="Añadir un litro de Metarhizium anisopliae al carrito" disabled aria-disabled="true">Sin existencias</button></div>
 </div>
   <p class="formulations-help">¿No sabes cuál elegir? Te orientamos gratuitamente por WhatsApp antes de confirmar tu pedido.</p>
   <button type="button" class="formulations-view-cart" data-view-cart="true">Ver mi pedido <span aria-hidden="true">→</span> <span class="formulations-cart-count" aria-live="polite">0</span></button>
 </div><h3>¿Cómo puede ayudarte?</h3><ul><li>Acción biológica enfocada en insectos plaga susceptibles.</li><li>Menos presión de plagas objetivo cuando se aplica correctamente.</li><li>Una herramienta más para proteger el potencial de tu cosecha.</li><li>Acompañamiento GALYON para elegir la formulación y aplicarla bien.</li></ul><p class="galyon-modal-note">La efectividad depende del tipo de plaga, la formulación, el momento de aplicación y las condiciones del cultivo.</p><a class="galyon-modal-whatsapp" href="https://wa.me/593968933445?text=Hola%2C%20GALYON.%20Quisiera%20informaci%C3%B3n%20sobre%20GALYON%20INSECTA%20y%20cu%C3%A1l%20producto%20puede%20ayudar%20a%20mi%20cultivo." target="_blank" rel="noopener">Consultar por WhatsApp <span aria-hidden="true">→</span></a><div class="technical-sheet-link"><span>DOCUMENTACIÓN TÉCNICA</span><strong>Metarhizium anisopliae</strong><p>Composición, concentración declarada, espectro de acción, dosis y conservación.</p><div><a href="fichas-tecnicas/galyon_insecta_metarhizium_anisopliae.pdf" target="_blank" rel="noopener">Ver ficha técnica <span class="icon-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12L12 4"></path><path d="M6 4h6v6"></path></svg></span></a><a href="fichas-tecnicas/galyon_insecta_metarhizium_anisopliae.pdf" download="galyon_insecta_metarhizium_anisopliae.pdf">Descargar PDF</a></div></div></div></div></div>
 </section>
 
-  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div><aside class="drawer" id="cart-drawer" aria-label="Tu pedido" aria-modal="true" role="dialog" aria-hidden="true"><div class="drawer-header"><div><span class="eyebrow">PEDIDO GALYON</span><h2>Tu selección <span id="drawer-count"></span></h2></div><button id="close-cart" class="close-btn" aria-label="Cerrar carrito">×</button></div><div class="drawer-body"><div id="cart-items" class="cart-items"></div><div id="empty-cart" class="empty-cart"><h3>Aún no has elegido productos</h3><p>Elige una formulación en Productos y añádela para armar tu pedido.</p><button class="btn btn-dark" id="explore-products">Ver productos <span class="icon-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12L12 4"></path><path d="M6 4h6v6"></path></svg></span></button></div></div><div class="drawer-footer" id="drawer-footer"><div class="cart-deal" id="deal-status"></div><div class="cart-summary-row"><span>Subtotal de productos</span><strong id="cart-subtotal">$0</strong></div><div class="cart-summary-row"><span>Envío</span><strong id="cart-shipping">$0</strong></div><div class="total-line"><span>Total del pedido</span><strong id="cart-total" aria-live="polite">$0</strong></div><p>Envío de productos: $5. Asesoría y seguimiento incluidos con la compra de productos. Sin pago contra entrega. Confirma disponibilidad y entrega por WhatsApp.</p><label class="checkout-label" for="ship-city">Ciudad o cantón de entrega (opcional)</label><input id="ship-city" placeholder="Ej.: Babahoyo, Los Ríos" maxlength="75"/><a id="checkout" class="btn btn-dark checkout" href="https://wa.me/593968933445" target="_blank" rel="noopener">Enviar pedido por WhatsApp <span class="icon-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12L12 4"></path><path d="M6 4h6v6"></path></svg></span></a></div></aside>
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div><aside class="drawer" id="cart-drawer" aria-label="Tu pedido" aria-modal="true" role="dialog" aria-hidden="true"><div class="drawer-header"><div><span class="eyebrow">PEDIDO GALYON</span><h2>Tu selección <span id="drawer-count"></span></h2></div><button id="close-cart" class="close-btn" aria-label="Cerrar carrito">×</button></div><div class="drawer-body"><div id="cart-items" class="cart-items"></div><div id="empty-cart" class="empty-cart"><h3>Aún no has elegido productos</h3><p>Elige una formulación en Productos y añádela para armar tu pedido.</p><button class="btn btn-dark" id="explore-products">Ver productos <span class="icon-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12L12 4"></path><path d="M6 4h6v6"></path></svg></span></button></div></div><div class="drawer-footer" id="drawer-footer"><div class="cart-deal" id="deal-status"></div><div class="cart-summary-row"><span>Subtotal de productos</span><strong id="cart-subtotal">$0</strong></div><div class="cart-summary-row"><span>Envío</span><strong id="cart-shipping">$0</strong></div><div class="total-line"><span>Total del pedido</span><strong id="cart-total" aria-live="polite">$0</strong></div><p>Envío gratis en pedidos con estos combos; otros pedidos: $5. Asesoría y seguimiento incluidos con la compra de productos. Sin pago contra entrega. Confirma disponibilidad y entrega por WhatsApp.</p><label class="checkout-label" for="ship-city">Ciudad o cantón de entrega (opcional)</label><input id="ship-city" placeholder="Ej.: Babahoyo, Los Ríos" maxlength="75"/><a id="checkout" class="btn btn-dark checkout" href="https://wa.me/593968933445" target="_blank" rel="noopener">Enviar pedido por WhatsApp <span class="icon-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12L12 4"></path><path d="M6 4h6v6"></path></svg></span></a></div></aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="nosotros-productos.js?v=4" defer></script>
-  <script src="script.js?v=20261201-productos-v2"></script>
-  <script src="product-explorer.js?v=20261201-productos-v2"></script>
+  <script src="script.js?v=20261208-stock-combos"></script>
+  <script src="product-explorer.js?v=20261208-stock-combos"></script>
   <script src="inicio-arriba.js?v=4" defer></script>
-  <script src="page-sections.js?v=20261201-productos-v2" defer></script>
+  <script src="page-sections.js?v=20261208-stock-combos" defer></script>
 </body>
 </html>

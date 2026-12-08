@@ -136,3 +136,21 @@
 .nodum-product-grid{display:grid;grid-template-columns:minmax(0,1fr)}
 .nodum-catalog .soil-product-card{box-shadow:none}
 @media(max-width:760px){.nodum-catalog{padding-block:46px 62px}}
+
+/* Campaña diciembre: cantidades y precios legibles, sin alterar el catálogo. */
+.campaign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.campaign-card{padding:28px;background:#f4efdf;border:1px solid #dce3d3;border-radius:20px;color:#234c3b;display:flex;flex-direction:column;align-items:flex-start}
+.campaign-packshots{height:240px;display:flex;justify-content:center;align-items:center;width:100%;gap:10px;margin-bottom:20px}
+.campaign-packshots img{width:26%;height:100%;object-fit:contain;min-width:0}
+.campaign-packshots-nodum img{width:39%}
+.campaign-card h3{font-size:clamp(24px,2.5vw,34px);line-height:1.12;margin:0 0 12px}
+.campaign-card p{margin:0 0 12px;line-height:1.5}
+.campaign-contents{font-weight:750}
+.campaign-price{display:flex;align-items:center;gap:20px;margin-top:auto;padding:12px 0 20px}
+.campaign-price strong{font-size:56px;line-height:1;font-weight:800}
+.campaign-price span{color:#355d20;font-weight:750}
+.campaign-note{margin-top:20px;font-size:14px;line-height:1.5}
+.explorer-lines button small{display:block;font-size:11px;margin-top:4px;font-weight:600}
+.stock-notice{color:#804719;font-weight:750}
+button:disabled,button:disabled:hover{cursor:not-allowed;opacity:.65;transform:none}
+@media(max-width:640px){.campaign-grid{grid-template-columns:1fr}.campaign-card{padding:22px}.campaign-packshots{height:210px}}
