@@ -34,7 +34,8 @@
   if(modal){target?.classList.remove('is-dismissed');return;}
   if(scroll)requestAnimationFrame(()=>{
    const panel=panels.find(p=>p.dataset.sitePanel===view);
-   const anchor=target&&!target.hidden&&target!==panel?target:null;
+   const productEntry=view==='lineas'&&['lineas','productos','combos'].includes(id);
+   const anchor=!productEntry&&target&&!target.hidden&&target!==panel?target:null;
    if(anchor)anchor.scrollIntoView({block:'start',behavior:'instant'});
    else window.scrollTo({top:0,left:0,behavior:'instant'});
    if(focus&&changed){
