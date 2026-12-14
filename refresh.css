@@ -150,6 +150,21 @@
 .campaign-price strong{font-size:56px;line-height:1;font-weight:800}
 .campaign-price span{color:#355d20;font-weight:750}
 .campaign-note{margin-top:20px;font-size:14px;line-height:1.5}
+.campaign-card-protege{background:linear-gradient(155deg,#f0f5e8,#f8f4e8);border-color:#cddcbb}
+.campaign-card-secos{background:linear-gradient(155deg,#fcf1d9,#f8f4e8);border-color:#e3cf9f}
+.campaign-card .campaign-packshots{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;padding:18px;box-sizing:border-box}
+.campaign-card-protege .campaign-packshots{background:radial-gradient(ellipse at 18% 100%,rgba(180,215,99,.5),transparent 65%),radial-gradient(ellipse at 100% 0,rgba(129,177,107,.5),transparent 70%),linear-gradient(135deg,#123e2e,#376748)}
+.campaign-card-secos .campaign-packshots{background:radial-gradient(circle at 85% 8%,rgba(255,237,165,.8),transparent 48%),radial-gradient(ellipse at 8% 100%,rgba(136,152,76,.35),transparent 60%),linear-gradient(135deg,#d1a45c,#f1d9a4)}
+.campaign-card .campaign-packshots img{filter:drop-shadow(0 7px 6px rgba(20,40,25,.18))}
+.campaign-kicker{font-size:11px;font-weight:800;letter-spacing:.09em;line-height:1.5;margin-bottom:9px}
+.campaign-card-secos .campaign-kicker{color:#795016}
+.campaign-card .campaign-lead{font-size:20px;font-weight:800;line-height:1.3;margin:4px 0 14px;text-wrap:balance}
+.campaign-benefits{list-style:none;padding:0;margin:3px 0 16px;display:grid;gap:8px;font-size:14px;line-height:1.5}
+.campaign-benefits li{position:relative;padding-left:19px}
+.campaign-benefits li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#6c8d30}
+.campaign-card-secos .campaign-benefits li::before{background:#aa751e}
+.campaign-card .campaign-care{font-size:12px;line-height:1.5;color:#66583f}
+.campaign-card .btn{max-width:100%;white-space:normal;text-align:center}
 .explorer-lines button small{display:block;font-size:11px;margin-top:4px;font-weight:600}
 .stock-notice{color:#804719;font-weight:750}
 button:disabled,button:disabled:hover{cursor:not-allowed;opacity:.65;transform:none}
