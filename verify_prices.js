@@ -12,7 +12,7 @@ function createHarness(savedItems){
  return {api,element,stored:()=>stored};
 }
 let passed=0;function test(name,fn){fn();passed++;console.log('PASS '+name);}
-const current={'tricho-trichoderma':20,'tricho-trichoderma-galon':60,'bact-subtilis':20,'bact-amyloliquefaciens':20,'insecta-bt':20,'insecta-beauveria':20,'insecta-metarhizium':20,'acidos-humicos-1kg':12,'acidos-fulvicos-1kg':20,'nodum-250g':20,'tricho-sustrato-1kg':25,'pack-tricho-nodum':35,'pack-nodum-doble':35};
+const current={'tricho-trichoderma':20,'tricho-trichoderma-galon':60,'bact-subtilis':20,'bact-amyloliquefaciens':20,'insecta-bt':20,'insecta-beauveria':20,'insecta-metarhizium':20,'acidos-humicos-1kg':12,'acidos-fulvicos-1kg':20,'nodum-250g':20,'tricho-sustrato-1kg':25,'pack-tricho-nodum':35,'pack-nodum-doble':30};
 test('Catalogue and explicit bundle prices match the displayed amounts',()=>{
  const {api}=createHarness({});assert.deepEqual(Object.keys(api.PRODUCTS).sort(),Object.keys(current).sort());
  for(const [sku,price] of Object.entries(current))assert.equal(api.PRODUCTS[sku].unit,price,sku);
@@ -52,14 +52,14 @@ test('Every sold-out formulation is removed from saved carts and cannot be re-ad
   const h=createHarness({[sku]:2});assert.equal(h.api.count(),0);h.api.change(sku,1);assert.equal(h.api.count(),0);assert.equal(h.stored(),'{}');
  }
 });
-test('Each current bundle costs $35 delivered; mixed orders keep free shipping until the last bundle is removed',()=>{
- for(const sku of ['pack-tricho-nodum','pack-nodum-doble']){
-  const h=createHarness({[sku]:1});assert.equal(h.api.subtotal(),35);assert.equal(h.api.total(),35);assert.equal(h.api.shippingCost(),0);
-  assert(h.api.checkoutText().includes('Envío gratis'));assert(h.api.checkoutText().includes('Total del pedido: $35'));
-  h.api.change('tricho-trichoderma',1);assert.equal(h.api.total(),55);assert.equal(h.api.shippingCost(),0);
+test('Bundles retain their advertised delivered prices; mixed orders keep free shipping until the last bundle is removed',()=>{
+ for(const [sku,price] of [['pack-tricho-nodum',35],['pack-nodum-doble',30]]){
+  const h=createHarness({[sku]:1});assert.equal(h.api.subtotal(),price);assert.equal(h.api.total(),price);assert.equal(h.api.shippingCost(),0);
+  assert(h.api.checkoutText().includes('Envío gratis'));assert(h.api.checkoutText().includes('Total del pedido: $'+price));
+  h.api.change('tricho-trichoderma',1);assert.equal(h.api.total(),price+20);assert.equal(h.api.shippingCost(),0);
   h.api.change(sku,-1);assert.equal(h.api.total(),25);assert.equal(h.api.shippingCost(),5);
  }
- const h=createHarness({'pack-tricho-nodum':2,'pack-nodum-doble':1});assert.equal(h.api.total(),105);assert.equal(h.api.shippingCost(),0);
+ const h=createHarness({'pack-tricho-nodum':2,'pack-nodum-doble':1});assert.equal(h.api.total(),100);assert.equal(h.api.shippingCost(),0);
  assert(h.api.checkoutText().includes('2 botellas de 1 L + 1 funda de 250 g'));
  assert(h.api.checkoutText().includes('500 g en total'));
 });

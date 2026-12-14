@@ -127,10 +127,10 @@ test('WhatsApp checkout lists current products and delivery to be confirmed', ()
 test('The page excludes retired campaigns and contains the two current free-shipping offers', () => {
   assert.doesNotMatch(indexHtml, /id=["']combos["']|data-combo|Black Friday|<del>/i);
   assert.doesNotMatch(scriptJs, /combo-cacao|combo-mango|combo-cana|combo-banano/);
-  for(const sku of ['pack-tricho-nodum','pack-nodum-doble']) {
+  for(const [sku,price] of [['pack-tricho-nodum',35],['pack-nodum-doble',30]]) {
     assert.ok(indexHtml.includes('data-add-sku="'+sku+'"'));
     const promo=cartScenario({[sku]:1});
-    assert.strictEqual(promo.read('total()'),35);
+    assert.strictEqual(promo.read('total()'),price);
     assert.match(promo.read('shippingCategory()'),/gratis/i);
   }
 });

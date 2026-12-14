@@ -12,8 +12,8 @@ const PRODUCTS = {
   'acidos-fulvicos-1kg': {name:'Ácidos Fúlvicos 60 %', line:'fulvicos', image:'assets/acidos-fulvicos-etiqueta-tecnica-1kg.webp?v=5.8.4', unit:20, unitLabel:'paquete', sizeLabel:'1 kg'},
   'nodum-250g': {name:'GALYON NODUM · Bioestimulante de algas marinas', line:'nodum', image:'assets/nodum-250g-contorno-limpio.webp', unit:20, unitLabel:'paquete', sizeLabel:'250 g'},
   'tricho-sustrato-1kg': {name:'GALYON TRICHO en sustrato sólido', line:'tricho', image:'assets/tricho-sustrato-etiqueta-1kg.webp?v=5.8.17', unit:25, unitLabel:'paquete', sizeLabel:'1 kg'},
-  'pack-tricho-nodum': {name:'Protege y estimula · 2 L de GALYON TRICHO + 1 NODUM de 250 g', line:'tricho', image:'assets/refresh/tricho-1l.webp', unit:35, unitLabel:'combo', sizeLabel:'2 botellas de 1 L + 1 funda de 250 g', freeShipping:true},
-  'pack-nodum-doble': {name:'GALYON NODUM doble · 2 fundas de 250 g', line:'nodum', image:'assets/nodum-250g-contorno-limpio.webp', unit:35, unitLabel:'combo', sizeLabel:'2 fundas de 250 g (500 g en total)', freeShipping:true},
+  'pack-tricho-nodum': {name:'Protege y Estimula · 2 L de GALYON TRICHO + 1 NODUM de 250 g', line:'tricho', image:'assets/refresh/tricho-1l.webp', unit:35, unitLabel:'combo', sizeLabel:'2 botellas de 1 L + 1 funda de 250 g', freeShipping:true},
+  'pack-nodum-doble': {name:'Días Secos · 2 fundas de GALYON NODUM de 250 g', line:'nodum', image:'assets/nodum-250g-contorno-limpio.webp', unit:30, unitLabel:'combo', sizeLabel:'2 fundas de 250 g (500 g en total)', freeShipping:true},
 };
 function isAvailable(sku){return !!PRODUCTS[sku] && PRODUCTS[sku].available!==false;}
 const $ = id => document.getElementById(id);
