@@ -140,9 +140,6 @@
 /* Campaña diciembre: cantidades y precios legibles, sin alterar el catálogo. */
 .campaign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .campaign-card{padding:28px;background:#f4efdf;border:1px solid #dce3d3;border-radius:20px;color:#234c3b;display:flex;flex-direction:column;align-items:flex-start}
-.campaign-packshots{height:240px;display:flex;justify-content:center;align-items:center;width:100%;gap:10px;margin-bottom:20px}
-.campaign-packshots img{width:26%;height:100%;object-fit:contain;min-width:0}
-.campaign-packshots-nodum img{width:39%}
 .campaign-card h3{font-size:clamp(24px,2.5vw,34px);line-height:1.12;margin:0 0 12px}
 .campaign-card p{margin:0 0 12px;line-height:1.5}
 .campaign-contents{font-weight:750}
@@ -152,10 +149,6 @@
 .campaign-note{margin-top:20px;font-size:14px;line-height:1.5}
 .campaign-card-protege{background:#f7f3e8;border-color:#cddcbb}
 .campaign-card-secos{background:#f7f3e8;border-color:#dfd1b6}
-.campaign-card .campaign-packshots{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;padding:18px;box-sizing:border-box}
-.campaign-card-protege .campaign-packshots{background:linear-gradient(rgba(12,35,20,.2),rgba(12,35,20,.35)),url('assets/campaign-cacao-real.webp') center 48%/cover no-repeat}
-.campaign-card-secos .campaign-packshots{background:linear-gradient(rgba(20,35,15,.12),rgba(20,35,15,.3)),url('assets/campaign-campo-real.webp') center 45%/cover no-repeat}
-.campaign-card .campaign-packshots img{filter:drop-shadow(0 7px 6px rgba(20,40,25,.18))}
 .campaign-kicker{font-size:11px;font-weight:800;letter-spacing:.09em;line-height:1.5;margin-bottom:9px}
 .campaign-card-secos .campaign-kicker{color:#795016}
 .campaign-card .campaign-lead{font-size:20px;font-weight:800;line-height:1.3;margin:4px 0 14px;text-wrap:balance}
@@ -168,4 +161,8 @@
 .explorer-lines button small{display:block;font-size:11px;margin-top:4px;font-weight:600}
 .stock-notice{color:#804719;font-weight:750}
 button:disabled,button:disabled:hover{cursor:not-allowed;opacity:.65;transform:none}
-@media(max-width:640px){.campaign-grid{grid-template-columns:1fr}.campaign-card{padding:22px}.campaign-packshots{height:210px}}
+@media(max-width:640px){.campaign-grid{grid-template-columns:1fr}.campaign-card{padding:22px}}
+
+/* Escenas completas: luz, superficie y productos integrados en una imagen. */
+.campaign-scene{width:100%;aspect-ratio:3/2;margin:0 0 20px;overflow:hidden;border-radius:14px;background:#e8e4d7}
+.campaign-scene img{display:block;width:100%;height:100%;object-fit:contain}
